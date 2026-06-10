@@ -1,0 +1,4 @@
+export const STORAGE_KEYS = {
+    authToken: "auth_token",
+    userProfile: "user_profile",
+} as const;

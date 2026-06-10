@@ -1,0 +1,102 @@
+{
+  "expo": {
+    "name": "Biometric Mobile",
+    "slug": "mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/biometric.png",
+    "scheme": "mobile",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.quyenmai.biometricmobile",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Biometric Mobile requires camera access for video calls.",
+        "NSMicrophoneUsageDescription": "Biometric Mobile requires microphone access for audio calls."
+      }
+    },
+    "android": {
+      "package": "com.quyenmai.biometricmobile",
+      "googleServicesFile": "./google-services.json",
+      "adaptiveIcon": {
+        "backgroundColor": "#0F172A",
+        "foregroundImage": "./assets/images/biometric.png",
+        "backgroundImage": "./assets/images/biometric.png",
+        "monochromeImage": "./assets/images/biometric.png"
+      },
+      "permissions": [
+        "CAMERA",
+        "RECORD_AUDIO",
+        "MODIFY_AUDIO_SETTINGS",
+        "INTERNET",
+        "POST_NOTIFICATIONS",
+        "USE_BIOMETRIC",
+        "USE_FINGERPRINT"
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/images/biometric.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-notifications",
+        {
+          "sounds": ["./assets/sounds/notification_alert.wav"],
+          "defaultChannel": "notification-alert-v1",
+          "icon": "./assets/images/biometric.png",
+          "color": "#0F172A"
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash-icon.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#ffffff"
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Allow $(PRODUCT_NAME) to use Face ID."
+        }
+      ],
+      [
+        "expo-secure-store",
+        {
+          "configureAndroidBackup": true,
+          "faceIDPermission": "Allow $(PRODUCT_NAME) to access your Face ID biometric data."
+        }
+      ],
+      [
+        "@config-plugins/react-native-webrtc",
+        {
+          "cameraPermission": "Biometric Mobile requires camera access for video calls.",
+          "microphonePermission": "Biometric Mobile requires microphone access for audio calls."
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "minSdkVersion": 24
+          }
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "17f08962-68d2-4eb0-a24d-4d70058fa936"
+      }
+    },
+    "owner": "quyenmai"
+  }
+}
